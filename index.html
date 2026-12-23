@@ -4,11 +4,280 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101020">
 <title>LIVE STAR</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101020;color:white;font-family:Arial;text-align:center}
-header{padding:25px;background:#191932}
-h1{color:#ffcc33;font-size:32px}
-main{padding:25px}
-.card{background:#242442;padding:25px;border-radius:18px;margin:20px auto;max-width:450px}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101020;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #191932;
+  padding: 20px;
+  text-align: center;
+  font-size: 27px;
+  font-weight: bold;
+  color: #ffcc33;
+}
+
+.container {
+  max-width: 500px;
+  margin: auto;
+  padding: 18px;
+}
+
+h2 {
+  text-align: center;
+  color: #ffcc33;
+}
+
+.card {
+  background: #242442;
+  padding: 18px;
+  border-radius: 15px;
+  margin: 18px 0;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  margin: 10px 0;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #ffcc33;
+  color: #17172b;
+  font-size: 16px;
+  font-weight: bold;
+  margin: 7px 0;
+}
+
+button:active {
+  opacity: 0.7;
+}
+
+video {
+  width: 100%;
+  background: black;
+  border-radius: 12px;
+  margin-top: 12px;
+  min-height: 180px;
+}
+
+.live {
+  background: #e92750;
+  color: white;
+}
+
+.stop {
+  background: #555;
+  color: white;
+}
+
+.menu {
+  display: flex;
+  justify-content: space-around;
+  background: #191932;
+  padding: 18px 5px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+.menu span {
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+⭐ LIVE STAR
+</header>
+
+<div class="container">
+
+<h2>Selamat Datang di LIVE STAR</h2>
+
+<div class="card">
+<h3>👤 Profil Pengguna</h3>
+
+<input
+id="username"
+type="text"
+placeholder="Masukkan nama pengguna"
+>
+
+<button onclick="saveName()">
+SIMPAN NAMA
+</button>
+
+<p id="welcome">
+Selamat bergabung di LIVE STAR!
+</p>
+</div>
+
+<div class="card">
+<h3>📹 Studio LIVE</h3>
+
+<video
+id="camera"
+autoplay
+playsinline
+muted
+></video>
+
+<button onclick="startCamera()">
+AKTIFKAN KAMERA
+</button>
+
+<button class="stop" onclick="stopCamera()">
+MATIKAN KAMERA
+</button>
+
+<button class="live" onclick="goLive()">
+🔴 MULAI LIVE
+</button>
+
+<button class="stop" onclick="stopLive()">
+BERHENTI LIVE
+</button>
+
+<p id="status">
+Status: Belum siaran.
+</p>
+</div>
+
+<div class="card">
+<h3>🌟 RUANG LIVE</h3>
+<p>Selamat datang di ruang LIVE STAR.</p>
+<p id="room">
+Belum ada siaran aktif.
+</p>
+</div>
+
+<div class="menu">
+<span>🏠 Beranda</span>
+<span>🔴 LIVE</span>
+<span>👤 Profil</span>
+</div>
+
+</div>
+
+<footer>
+LIVE STAR © 2026
+<br>
+Aplikasi Live Streaming
+</footer>
+
+<script>
+
+let stream = null;
+let isLive = false;
+
+function saveName() {
+  const name = document
+    .getElementById("username")
+    .value.trim();
+
+  if (!name) {
+    alert("Masukkan nama pengguna!");
+    return;
+  }
+
+  document.getElementById("welcome").innerText =
+    "Selamat datang, " + name + "!";
+}
+
+async function startCamera() {
+  try {
+    if (!navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia) {
+      alert("Kamera membutuhkan akses HTTPS.");
+      return;
+    }
+
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: true,
+      audio: true
+    });
+
+    document.getElementById("camera").srcObject =
+      stream;
+
+    document.getElementById("status").innerText =
+      "Status: Kamera aktif.";
+
+  } catch (error) {
+    alert("Kamera gagal dibuka. Periksa izin kamera dan mikrofon.");
+  }
+}
+
+function stopCamera() {
+  if (stream) {
+    stream.getTracks().forEach(track => track.stop());
+    stream = null;
+  }
+
+  document.getElementById("camera").srcObject = null;
+
+  document.getElementById("status").innerText =
+    "Status: Kamera dimatikan.";
+}
+
+function goLive() {
+  if (!stream) {
+    alert("Aktifkan kamera terlebih dahulu!");
+    return;
+  }
+
+  const name =
+    document.getElementById("username").value.trim()
+    || "Pengguna LIVE STAR";
+
+  isLive = true;
+
+  document.getElementById("status").innerText =
+    "Status: Siaran lokal dimulai.";
+
+  document.getElementById("room").innerText =
+    name + " sedang melakukan siaran (pratinjau lokal).";
+
+  alert("Studio LIVE STAR siap!");
+}
+
+function stopLive() {
+  isLive = false;
+
+  document.getElementById("status").innerText =
+    "Status: Siaran dihentikan.";
+
+  document.getElementById("room").innerText =
+    "Belum ada siaran aktif.";
+}
+
+</script>
+
+</body>
+</html>
