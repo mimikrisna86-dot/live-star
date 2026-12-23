@@ -278,6 +278,17 @@ function stopLive() {
 }
 
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<script>
+const SUPABASE_URL = "https://eusiicaldbbshnfyerdi.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_KeZ4qcC_e4NoBxViY7Zh8g_TrPULxDl";
+
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+</script>
 </body>
 </html>
